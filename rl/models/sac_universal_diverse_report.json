@@ -1,0 +1,103 @@
+{
+  "overallWinRate": 55.6,
+  "totalWins": 40,
+  "totalEpisodes": 72,
+  "presets": [
+    {
+      "presetId": "single",
+      "winRate": 83.3,
+      "wins": 5,
+      "total": 6,
+      "tip": "X:+26mm, Z:-3mm, wait:0.53s",
+      "replay": "rl/replays/sac_single.json"
+    },
+    {
+      "presetId": "reverse",
+      "winRate": 83.3,
+      "wins": 5,
+      "total": 6,
+      "tip": "X:+23mm, Z:-21mm, wait:0.26s",
+      "replay": "rl/replays/sac_reverse.json"
+    },
+    {
+      "presetId": "narrow",
+      "winRate": 0.0,
+      "wins": 0,
+      "total": 6,
+      "tip": "(未獲得: peak 0mm)",
+      "replay": "rl/replays/sac_narrow.json"
+    },
+    {
+      "presetId": "thick",
+      "winRate": 100.0,
+      "wins": 6,
+      "total": 6,
+      "tip": "X:+27mm, Z:-8mm, wait:0.51s",
+      "replay": "rl/replays/sac_thick.json"
+    },
+    {
+      "presetId": "long",
+      "winRate": 83.3,
+      "wins": 5,
+      "total": 6,
+      "tip": "X:+50mm, Z:-18mm, wait:0.88s",
+      "replay": "rl/replays/sac_long.json"
+    },
+    {
+      "presetId": "triple",
+      "winRate": 66.7,
+      "wins": 4,
+      "total": 6,
+      "tip": "X:+16mm, Z:-8mm, wait:0.74s",
+      "replay": "rl/replays/sac_triple.json"
+    },
+    {
+      "presetId": "d-ring-slope",
+      "winRate": 0.0,
+      "wins": 0,
+      "total": 6,
+      "tip": "(未獲得: peak 0mm)",
+      "replay": "rl/replays/sac_d-ring-slope.json"
+    },
+    {
+      "presetId": "triangle-ring",
+      "winRate": 66.7,
+      "wins": 4,
+      "total": 6,
+      "tip": "X:-7mm, Z:-3mm, wait:0.02s",
+      "replay": "rl/replays/sac_triangle-ring.json"
+    },
+    {
+      "presetId": "oval-narrow",
+      "winRate": 50.0,
+      "wins": 3,
+      "total": 6,
+      "tip": "X:+0mm, Z:-23mm, wait:0.81s",
+      "replay": "rl/replays/sac_oval-narrow.json"
+    },
+    {
+      "presetId": "produce-offset",
+      "winRate": 50.0,
+      "wins": 3,
+      "total": 6,
+      "tip": "X:-13mm, Z:-30mm, wait:0.83s",
+      "replay": "rl/replays/sac_produce-offset.json"
+    },
+    {
+      "presetId": "laggy-cabinet",
+      "winRate": 83.3,
+      "wins": 5,
+      "total": 6,
+      "tip": "X:-4mm, Z:-44mm, wait:0.31s",
+      "replay": "rl/replays/sac_laggy-cabinet.json"
+    },
+    {
+      "presetId": "tilted-triple",
+      "winRate": 0.0,
+      "wins": 0,
+      "total": 6,
+      "tip": "(未獲得: peak 0mm)",
+      "replay": "rl/replays/sac_tilted-triple.json"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e6eaec">
+<link rel="icon" href="data:,">
+<title>RIGLAB クレーン物理シミュレーター</title>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><b>RIGLAB</b><span>クレーン物理シミュレーター</span></div>
+ <label class="check"><input type="checkbox" id="sound"> 効果音</label>
+</header>
+
+<main class="layout">
+ <div class="main-col">
+  <section class="stage">
+   <div id="scene"><div id="result" role="status"></div></div>
+
+   <div class="viewbar">
+    <div class="seg camera" role="group" aria-label="視点">
+     <button data-view="0" class="active">プレイ</button><button data-view="1">全体</button><button data-view="2">上面</button><button data-view="3">右側</button><button data-view="5">左側</button><button data-view="4">フック拡大</button>
+    </div>
+    <div class="view-tools">
+     <details class="pop lens-pop">
+      <summary>画角</summary>
+      <div class="pop-body"><div id="lens"></div><button id="restoreLens">標準の画角に戻す</button></div>
+     </details>
+     <label class="check"><input type="checkbox" id="guideToggle"> 照準ガイド</label>
+     <div class="seg" role="group" aria-label="再生速度">
+      <button data-speed="2">2×</button><button data-speed="1" class="active">1×</button><button data-speed="0.5">0.5×</button><button data-speed="0.25">0.25×</button>
+     </div>
+     <button id="pauseBtn" class="icon" aria-label="一時停止">⏸</button>
+    </div>
+   </div>
+
+   <div class="deck controls">
+    <div class="deck-head">
+     <p id="phase" class="phase" aria-live="polite">操作待機中</p>
+     <button id="liftNow" class="lift-now" hidden>すぐ引き上げる</button>
+    </div>
+    <div class="deck-row">
+     <div class="actions" id="actionBar"></div>
+     <div class="deck-side">
+      <label class="mode-switch">操作方式
+       <select id="controlModeSelect">
+        <option value="0">2ボタン（自動で下降）</option>
+        <option value="1">3ボタン（下降を自分で押す）</option>
+        <option value="2">自由移動（レバー）</option>
+       </select>
+      </label>
+      <div class="deck-buttons">
+       <button id="replay" disabled title="直前の操作を同じ条件で再生します">リプレイ</button>
+       <button id="reset">リセット</button>
+       <button id="aiPlay" title="現在の台設定でAIがプレイします">AIにプレイ</button>
+       <details class="pop more-pop">
+        <summary aria-label="その他の再生方法">…</summary>
+        <div class="pop-body menu">
+         <button id="loadReplay">リプレイファイルを開く</button>
+         <button id="playTiming">タイミングを指定して再生</button>
+        </div>
+       </details>
+       <input type="file" id="replayFile" accept=".json,application/json" hidden>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <section class="tele">
+   <h2>計測値</h2>
+   <div id="metrics" class="metrics"></div>
+   <details class="more-metrics">
+    <summary>すべての計測値を表示</summary>
+    <div id="metricsMore" class="metrics"></div>
+   </details>
+  </section>
+ </div>
+
+ <aside class="side">
+  <div class="preset">
+   <button id="browse" aria-haspopup="dialog"><span class="preset-label">台</span><span id="currentPreset"></span><span class="change">変更</span></button>
+   <details class="preset-info">
+    <summary id="basis"></summary>
+    <p id="description"></p>
+    <button id="demo" hidden>成功例を再生</button>
+    <a id="source" target="_blank" rel="noopener">参考資料</a>
+   </details>
+  </div>
+  <dialog id="gallery" aria-labelledby="galleryTitle">
+   <div class="dialog-head"><h2 id="galleryTitle">台を選ぶ</h2><button id="closeGallery" class="icon" aria-label="閉じる">✕</button></div>
+   <p class="legend">左はリングと台の位置関係、右はフック付近の拡大です。寸法と物性値は推定値です。</p>
+   <div id="cards"></div>
+  </dialog>
+
+  <div id="fields"></div>
+  <h2 class="side-sub">詳細パラメータ</h2>
+  <div id="extra"></div>
+
+  <div class="cfg-io">
+   <button id="exportCfg" title="現在の設定をJSONでコピーします">設定をコピー</button>
+   <button id="importCfg" title="JSONから設定を読み込みます">設定を貼り付け</button>
+  </div>
+ </aside>
+</main>
+<script type="module" src="/main.js"></script>
+</body>
+</html>
