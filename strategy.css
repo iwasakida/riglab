@@ -45,7 +45,12 @@
 .laws-list strong{color:var(--ink)}
 
 @media(max-width:720px){
- .guide-live{grid-template-columns:1fr}
- .aim-map{max-width:260px}
- .aim-numbers{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .guide{padding:14px}
+ .guide-live{grid-template-columns:1fr;gap:14px}
+ .aim-map{max-width:280px;margin:0 auto}
+ .aim-legend{justify-content:center}
+ .aim-numbers{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .aim-numbers strong{font-size:15px}
+ .guide-head-actions{width:100%;justify-content:space-between}
+ .pattern-table th,.pattern-table td{padding:7px 6px;font-size:12px}
 }

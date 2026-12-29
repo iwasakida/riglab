@@ -124,8 +124,8 @@ export function setupStrategyGuide(api){
    <div class="guide-head">
     <h2>攻略法則と最適狙いガイド</h2>
     <div class="guide-head-actions">
-     <label class="check"><input type="checkbox" id="targetGuideToggle"> 3Dに推奨狙いを表示</label>
-     <button id="guideRunAI" type="button">この狙いをAIで実演</button>
+     <label class="check"><input type="checkbox" id="targetGuideToggle" checked> 3Dに推奨狙いを表示</label>
+     <button id="guideRunAI" type="button" class="btn-primary">この狙いをAIで実演</button>
     </div>
    </div>
 
@@ -177,7 +177,7 @@ export function setupStrategyGuide(api){
   tr.innerHTML = `<td><strong>${row.name}</strong></td><td class="num ${wrClass}">${row.wr}%</td><td class="num">${row.aim}</td><td class="num">${row.wait}</td><td>${row.tip}</td><td class="try-cue">試す</td>`
   tr.onclick = () => {
    api.selectPreset(row.id)
-   document.querySelector('.stage')?.scrollIntoView({behavior:'smooth', block:'start'})
+   window.scrollTo({top:0, behavior:'smooth'})
   }
   tbody.append(tr)
  }
@@ -214,6 +214,8 @@ export function setupStrategyGuide(api){
    $('aimX').textContent = fmtX(plan.offsetMm.x)
    $('aimZ').textContent = fmtZ(plan.offsetMm.z)
    $('aimWait').textContent = `${plan.timing.waitSec.toFixed(2)} 秒`
+   const mobileAim = $('mobileAimText')
+   if (mobileAim) mobileAim.textContent = `${fmtX(plan.offsetMm.x)} / ${fmtZ(plan.offsetMm.z)} / 待機 ${plan.timing.waitSec.toFixed(2)}秒`
 
    const ul = $('guideReasons')
    ul.replaceChildren()

@@ -688,6 +688,22 @@ const strategyGuide=setupStrategyGuide({
   vp.setTarget({x:plan.hook.apex.x+plan.offsetMm.x/100,z:plan.hook.apex.z+plan.offsetMm.z/100})
  }
 })
+
+// Mobile tab switching (keeps 3D stage sticky at top while switching Setup / AI Guide / Manual Play)
+const layoutEl=document.querySelector('.layout')
+function setMobileTab(tab){
+ if(!layoutEl)return
+ layoutEl.dataset.mobileTab=tab
+ document.querySelectorAll('.mobile-tabs [role="tab"]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)))
+ if(window.innerWidth<=960)window.scrollTo({top:0,behavior:'instant'})
+}
+document.querySelectorAll('.mobile-tabs [role="tab"]').forEach(b=>{
+ b.onclick=()=>setMobileTab(b.dataset.tab)
+})
+const mobileRunAI=$('mobileRunAI')
+if(mobileRunAI)mobileRunAI.onclick=()=>$('aiPlay').click()
+const mobileAimLink=$('mobileAimLink')
+if(mobileAimLink)mobileAimLink.onclick=()=>setMobileTab('guide')
 let dropRecorded=false
 let trialCoached=false
 reset()
