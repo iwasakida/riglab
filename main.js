@@ -739,7 +739,9 @@ function stepOnce(){
 function frame(t){
  if(gallery.open){lab.mute();requestAnimationFrame(frame);return}
  if(!paused){
-  carry+=last?Math.min((t-last)/1000,.08)*speedScale:0
+  const lowY=Math.max(.08,sim.home-sim.effectiveConfig.stroke/100)
+  const liftBoost=speedScale>=1 && ((sim.phase==='up' && (sim.engaged || sim.hooked || sim.pos.y>lowY+.5)) || sim.phase==='hold' || sim.phase==='carry') ? 2.8 : 1
+  carry+=last?Math.min((t-last)/1000,.08)*speedScale*liftBoost:0
   last=t
   while(carry>=dt){
    if(carry<2*dt)vp.snapshot()
